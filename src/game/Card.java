@@ -10,13 +10,9 @@ package game;
  * @author ak3ra
  */
 public class Card {
-   
-    private int suit, value;
 
-    private String[] cardSuit = {"Spades", "Diamonds", "Hearts", "Clubs"};
-    private String[] cardValue = {"Ace", "2", "3", "4", "5",
-                                  "6", "7", "8", "9", "10",
-                                  "Jack", "Queen", "King"};
+    private int suit;
+    private int value;
 
     public Card(int cSuit, int cValue) {
         suit = cSuit;
@@ -31,19 +27,42 @@ public class Card {
         return value;
     }
 
-    // Optional (helps with display)
     public String getSuitName() {
-        return cardSuit[suit];
+        switch (suit) {
+            case 1:
+                return "Diamond";
+            case 2:
+                return "Club";
+            case 3:
+                return "Heart";
+            case 4:
+                return "Spade";
+            default:
+                return "";
+        }
     }
 
     public String getValueName() {
-        return cardValue[value];
+        switch (value) {
+            case 1:
+                return "A";
+            case 11:
+                return "J";
+            case 12:
+                return "Q";
+            case 13:
+                return "K";
+            default:
+                return String.valueOf(value);
+        }
+    }
+
+    public String getImage() {
+        return "/images/" + getValueName() + getSuitName() + ".png";
     }
 
     @Override
     public String toString() {
-        String cardInfo = cardValue[value] + " of " + cardSuit[suit];
-        return cardInfo;
+        return getValueName() + " of " + getSuitName();
     }
-
 }
